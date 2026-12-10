@@ -4,243 +4,90 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#172554">
-<title>STUDYMATE AI V2</title>
+<title>STUDYMATE AI</title>
 <style>
-:root{--navy:#172554;--blue:#3867f5;--purple:#7656e8;--ink:#17213c;--muted:#66728d;--bg:#f4f6ff;--line:#e5e9f5;--white:#fff;--shadow:0 12px 35px #26376b12}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.hidden{display:none!important}
-.topbar{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.4px;color:var(--navy)}.brand-mark{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--purple));display:grid;place-items:center;color:#fff;font-size:20px}.top-note{font-size:12px;color:var(--muted)}
-main{max-width:1080px;margin:auto;padding:28px 20px 60px}.welcome{min-height:calc(100vh - 68px);display:grid;place-items:center;padding:35px 20px;background:radial-gradient(circle at 80% 20%,#dce5ff,transparent 34%),linear-gradient(135deg,#f8f9ff,#edf1ff)}.hero{max-width:760px;text-align:center}.pill{display:inline-block;padding:8px 14px;border-radius:30px;background:#e8edff;color:#405bd0;font-size:12px;font-weight:750;letter-spacing:.6px}.hero-icon{width:104px;height:104px;margin:25px auto 22px;border-radius:30px;background:linear-gradient(145deg,#467bff,#8059e9);display:grid;place-items:center;color:white;font-size:48px;box-shadow:0 18px 38px #526ce544}.hero h1{font-size:clamp(34px,7vw,58px);line-height:1.08;margin:0 0 16px;color:var(--navy)}.hero p{max-width:570px;margin:0 auto 26px;color:var(--muted);line-height:1.7;font-size:16px}.primary{background:linear-gradient(120deg,var(--blue),var(--purple));color:#fff;padding:14px 23px;border-radius:13px;font-weight:750;box-shadow:0 8px 20px #4569df30}.primary:hover{filter:brightness(1.06)}.secondary{background:#edf1ff;color:#3656c7;padding:11px 16px;border-radius:11px;font-weight:700}.setup-wrap{max-width:650px;margin:25px auto}.panel,.card{background:#fff;border:1px solid var(--line);border-radius:19px;padding:24px;box-shadow:var(--shadow)}h1,h2,h3,p{margin-top:0}.muted{color:var(--muted);line-height:1.6}.field{margin:18px 0}.field label{display:block;font-weight:750;font-size:14px;margin-bottom:8px}.field select,.field input,.field textarea,.chat-input{width:100%;padding:13px 14px;border:1px solid #d9dfef;border-radius:11px;background:#fff;color:var(--ink);outline:none}.field select:focus,.field input:focus,.field textarea:focus,.chat-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #3867f51a}.field textarea{min-height:110px;resize:vertical}.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
-.dashboard-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;flex-wrap:wrap;margin-bottom:22px}.dashboard-head h1{margin-bottom:7px;color:var(--navy)}.profile-chip{background:#e9edff;color:#3e56bb;border-radius:30px;padding:9px 13px;font-size:13px;font-weight:750}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px}.stat b{display:block;font-size:24px;color:var(--navy);margin-top:7px}.stat span{font-size:12px;color:var(--muted)}.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.feature{background:#fff;border:1px solid var(--line);border-radius:17px;padding:21px;box-shadow:var(--shadow)}.feature .emoji{font-size:25px}.feature h3{margin:12px 0 7px;color:var(--navy)}.feature p{font-size:13px;color:var(--muted);line-height:1.55;min-height:40px}.feature button{margin-top:5px}.section-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}.section-head h2{margin:0;color:var(--navy)}.section-head .secondary{margin-left:auto}.item{padding:14px 0;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0}.item small{color:var(--muted)}.task-done{text-decoration:line-through;color:#8992a8}.note-output{white-space:pre-wrap;background:#f7f8ff;border:1px solid var(--line);padding:15px;border-radius:12px;line-height:1.6}.notice{background:#fff8e7;border:1px solid #f5dfaa;color:#76561a;padding:14px;border-radius:12px;font-size:13px;line-height:1.5}.option{display:block;width:100%;text-align:left;padding:13px;margin:9px 0;background:#f2f5ff;border:1px solid transparent;border-radius:11px;color:var(--ink)}.option:hover{border-color:#9eafff}.option.correct{background:#e5f8ed;border-color:#69bd8c}.option.wrong{background:#fff0f0;border-color:#e49a9a}.footer{text-align:center;color:#8992a8;font-size:12px;padding:28px 10px}
-@media(max-width:650px){.topbar{padding:0 16px}.top-note{display:none}main{padding:22px 14px 45px}.stats{grid-template-columns:1fr 1fr}.feature-grid{grid-template-columns:1fr}.panel,.card{padding:19px}.hero p{font-size:14px}}
+:root{--navy:#172554;--blue:#3867f5;--purple:#7655dc;--ink:#172033;--muted:#64748b;--bg:#f4f6fc;--line:#e5eaf3;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:12px 16px;background:var(--blue);color:white;font-weight:650}.secondary{background:#edf1ff;color:var(--navy)}.outline{background:white;color:var(--navy);border:1px solid var(--line)}.hidden{display:none!important}.wrap{max-width:1100px;margin:auto;padding:20px}.hero{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at top right,#dce5ff,transparent 45%),linear-gradient(135deg,#f7f8ff,#eef1ff)}.hero-card,.panel,.feature,.stat,.form-card{background:white;border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 28px #1725540a}.hero-card{max-width:620px;width:100%;padding:34px;text-align:center}.logo{font-size:48px}.brand{font-weight:850;letter-spacing:.3px;color:var(--navy);font-size:25px}.sub{color:var(--muted);line-height:1.6}.form-card{max-width:650px;margin:28px auto;padding:24px}.field{margin:14px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px;color:#34415c}.field input,.field select,.field textarea{width:100%;padding:13px;border:1px solid #dbe2ef;border-radius:11px;background:#fff;color:var(--ink)}.field textarea{min-height:95px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.top{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.topin{max-width:1100px;margin:auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}.smallbrand{font-weight:850;color:var(--navy)}.layout{display:grid;grid-template-columns:220px 1fr;gap:20px;max-width:1100px;margin:auto;padding:20px}.side{background:white;border:1px solid var(--line);border-radius:18px;padding:12px;height:max-content;position:sticky;top:78px}.navbtn{width:100%;text-align:left;background:transparent;color:#475569;margin:3px 0;padding:11px}.navbtn.active,.navbtn:hover{background:#edf1ff;color:var(--blue)}.content{min-width:0}.welcome{padding:22px;border-radius:20px;background:linear-gradient(120deg,#172554,#5142a9);color:white;margin-bottom:18px}.welcome p{color:#e0e7ff;margin-bottom:0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.feature{padding:17px;text-align:left;color:var(--ink);width:100%;background:white}.feature .emoji{font-size:27px}.feature b{display:block;margin:8px 0 4px}.feature small{color:var(--muted);line-height:1.4}.panel{padding:20px;margin-bottom:16px}.panel h2{margin-top:0}.muted{color:var(--muted)}.pill{display:inline-block;background:#edf1ff;color:#33458a;padding:5px 9px;border-radius:30px;font-size:12px;font-weight:700}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.subject{padding:12px;border:1px solid var(--line);border-radius:12px;margin:8px 0}.answer{display:block;width:100%;text-align:left;background:#f7f8fc;color:var(--ink);border:1px solid var(--line);margin:8px 0}.answer.chosen{border-color:var(--blue);background:#edf1ff}.progress{height:10px;border-radius:20px;background:#e8edf7;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--purple));width:0}.notice{padding:12px;border-radius:12px;background:#fff8e7;color:#79520a;font-size:13px;line-height:1.5}.footer{font-size:12px;color:var(--muted);text-align:center;padding:22px}
+@media(max-width:760px){.layout{grid-template-columns:1fr;padding:12px}.side{position:static;display:flex;overflow:auto;gap:5px}.navbtn{white-space:nowrap;width:auto}.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.wrap{padding:13px}.hero-card{padding:25px 18px}}
+@media(max-width:420px){.cards{grid-template-columns:1fr 1fr}.feature{padding:13px}.feature small{font-size:11px}}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="brand"><span class="brand-mark">✦</span><span>STUDYMATE AI</span></div>
-  <span class="top-note">Your personal study companion · V2</span>
-</header>
-
-<section id="welcome" class="welcome">
-  <div class="hero">
-    <span class="pill">✦ LEARN SMARTER, GROW FASTER ✦</span>
-    <div class="hero-icon">📚</div>
-    <h1>Welcome to<br>STUDYMATE AI</h1>
-    <p>A friendly place to organise your learning, create notes, practise questions and plan your study time.</p>
-    <button class="primary" onclick="showPage('setupPage')">Get Started&nbsp; →</button>
-  </div>
+<section id="welcome" class="hero">
+ <div class="hero-card"><div class="logo">📚</div><div class="brand">STUDYMATE AI</div><h1>Learn smarter. Grow stronger.</h1><p class="sub">A learning space that follows your class, education board, subjects and textbooks.</p><p class="pill">Explain • Simple Notes • Practice</p><br><br><button onclick="showSetup()">Get Started →</button><p class="sub" style="font-size:12px;margin-top:20px">Your learning journey starts here.</p></div>
 </section>
-
-<main id="setupPage" class="hidden">
-  <div class="setup-wrap">
-    <div class="section-head"><h2>Let's set up your study space</h2></div>
-    <p class="muted">Choose your class, board and stream. You can change these choices later by refreshing the setup.</p>
-    <div class="panel">
-      <div class="field"><label for="classSelect">Your class</label><select id="classSelect"><option value="">Choose class</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option></select></div>
-      <div class="field"><label for="boardSelect">Education board</label><select id="boardSelect"><option value="">Choose board</option><option value="MBOSE">MBOSE</option><option value="CBSE">CBSE</option><option value="Other">Other</option></select></div>
-      <div class="field hidden" id="streamField"><label for="streamSelect">Stream (Class 11–12)</label><select id="streamSelect"><option value="">Choose stream</option><option>Arts</option><option>Science</option><option>Commerce</option></select></div>
-      <div class="field"><label for="studentName">Your name (optional)</label><input id="studentName" maxlength="35" placeholder="Enter your name"></div>
-      <button class="primary" style="width:100%" onclick="finishSetup()">Create my dashboard&nbsp; →</button>
-      <p id="setupError" class="muted" style="color:#c33;margin:12px 0 0" aria-live="polite"></p>
-    </div>
-  </div>
-</main>
-
-<main id="dashboardPage" class="hidden">
-  <div class="dashboard-head"><div><h1 id="helloTitle">Your learning dashboard</h1><p class="muted" id="profileText"></p></div><span class="profile-chip">✦ STUDENT SPACE</span></div>
-  <div class="stats">
-    <div class="stat"><span>MY SUBJECTS</span><b id="subjectCount">0</b></div>
-    <div class="stat"><span>SAVED NOTES</span><b id="noteCount">0</b></div>
-    <div class="stat"><span>PLANNER TASKS DONE</span><b id="doneCount">0</b></div>
-  </div>
-  <div class="section-head"><h2>What would you like to do?</h2></div>
-  <div class="feature-grid">
-    <article class="feature"><div class="emoji">📖</div><h3>Study Notes</h3><p>Write, save and review your own subject notes on this device.</p><button class="secondary" onclick="openTool('notesPage')">Open notes →</button></article>
-    <article class="feature"><div class="emoji">🧠</div><h3>Practice Quiz</h3><p>Try a short sample quiz and check your answers.</p><button class="secondary" onclick="openTool('quizPage')">Start quiz →</button></article>
-    <article class="feature"><div class="emoji">🗓️</div><h3>Study Planner</h3><p>Add study tasks and tick them off when completed.</p><button class="secondary" onclick="openTool('plannerPage')">Open planner →</button></article>
-    <article class="feature"><div class="emoji">🤖</div><h3>AI Study Assistant</h3><p>See what is needed to connect a real AI tutor safely.</p><button class="secondary" onclick="openTool('assistantPage')">Explore assistant →</button></article>
-  </div>
-  <div class="card" style="margin-top:16px"><h3>Your subjects</h3><p class="muted" id="subjectList"></p></div>
-</main>
-
-<main id="notesPage" class="hidden">
-  <div class="section-head"><h2>📖 Study Notes</h2><button class="secondary" onclick="backHome()">← Dashboard</button></div>
-  <div class="panel">
-    <div class="field"><label for="noteSubject">Subject</label><select id="noteSubject"></select></div>
-    <div class="field"><label for="noteTitle">Note title</label><input id="noteTitle" maxlength="70" placeholder="e.g. Chapter 1 – Introduction"></div>
-    <div class="field"><label for="noteBody">Your notes</label><textarea id="noteBody" maxlength="8000" placeholder="Write your important points here..."></textarea></div>
-    <button class="primary" onclick="saveNote()">Save note</button>
-    <p id="noteMessage" class="muted" aria-live="polite" style="margin:12px 0 0"></p>
-  </div>
-  <div class="card" style="margin-top:16px"><h3>Saved notes</h3><div id="notesList"></div></div>
-</main>
-
-<main id="quizPage" class="hidden">
-  <div class="section-head"><h2>🧠 Practice Quiz</h2><button class="secondary" onclick="backHome()">← Dashboard</button></div>
-  <div class="panel">
-    <p class="muted">A short general knowledge and study-skills sample quiz. More subject-wise questions can be added as the project grows.</p>
-    <div id="quizArea"><p id="quizProgress" class="muted"></p><h3 id="quizQuestion"></h3><div id="quizOptions"></div><p id="quizFeedback" class="muted" aria-live="polite"></p><button id="nextQuestion" class="primary hidden" onclick="nextQuizQuestion()">Next question →</button></div>
-    <div id="quizResult" class="hidden"><h2 id="quizScore"></h2><p class="muted">Keep practising. Understanding matters more than memorising.</p><button class="primary" onclick="startQuiz()">Try again</button></div>
-  </div>
-</main>
-
-<main id="plannerPage" class="hidden">
-  <div class="section-head"><h2>🗓️ Study Planner</h2><button class="secondary" onclick="backHome()">← Dashboard</button></div>
-  <div class="panel">
-    <div class="field"><label for="taskText">Study task</label><input id="taskText" maxlength="100" placeholder="e.g. Revise Education chapter 3"></div>
-    <div class="field"><label for="taskDate">Date</label><input id="taskDate" type="date"></div>
-    <button class="primary" onclick="addTask()">Add task</button>
-    <p id="taskMessage" class="muted" aria-live="polite" style="margin:12px 0 0"></p>
-  </div>
-  <div class="card" style="margin-top:16px"><h3>My tasks</h3><div id="taskList"></div></div>
-</main>
-
-<main id="assistantPage" class="hidden">
-  <div class="section-head"><h2>🤖 AI Study Assistant</h2><button class="secondary" onclick="backHome()">← Dashboard</button></div>
-  <div class="panel">
-    <div class="hero-icon" style="width:70px;height:70px;margin:0 0 18px;border-radius:20px;font-size:32px">✦</div>
-    <h2>Your AI tutor is planned for the next stage.</h2>
-    <p class="muted">This version is a working website prototype. A real AI assistant needs a secure server connection to an AI service. We must keep any secret API key on that server—not inside this public website code.</p>
-    <div class="notice">AI connection is not active yet. This screen does not pretend to generate AI answers. We can connect a real tutor after the core website is stable.</div>
-  </div>
-</main>
-
-<footer class="footer">© 2026 STUDYMATE AI · Learn with curiosity and confidence.</footer>
-
+<section id="setup" class="hidden wrap">
+ <div class="form-card"><div class="logo">🎓</div><h1>Set up your learning profile</h1><p class="sub">Tell us what you study so your dashboard can be organised around your details.</p>
+ <div class="field"><label>Your name (optional)</label><input id="studentName" placeholder="Enter your name"></div>
+ <div class="grid2"><div class="field"><label>Class</label><select id="className" onchange="streamVisibility()"><option value="">Choose class</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></div>
+ <div class="field"><label>Education board</label><select id="board"><option value="">Choose board</option><option>MBOSE</option><option>CBSE</option><option>ICSE</option><option>Other</option></select></div></div>
+ <div class="field"><label>School / institution name (optional)</label><input id="school" placeholder="Enter institution name"></div>
+ <div class="field hidden" id="streamField"><label>Stream (Classes 11–12)</label><select id="stream"><option value="">Choose stream</option><option>Arts</option><option>Science</option><option>Commerce</option><option>Other</option></select></div>
+ <div class="field"><label>Learning language</label><select id="language"><option>English</option><option>Hindi</option></select></div>
+ <div class="field"><label>Subjects (enter separated by commas)</label><textarea id="subjects" placeholder="Example: English, Political Science, Education, Computer Science"></textarea></div>
+ <div class="notice">Textbook matching will only be shown as verified when the correct board, class, subject and book edition have been checked. You can also add your own textbook PDF later.</div><br>
+ <button onclick="saveProfile()">Create my dashboard →</button>
+ </div>
+</section>
+<div id="app" class="hidden">
+ <header class="top"><div class="topin"><div><div class="smallbrand">📚 STUDYMATE AI</div><small class="muted">Your personal learning space</small></div><button class="secondary" onclick="editProfile()">Edit profile</button></div></header>
+ <div class="layout"><aside class="side" id="nav"></aside><main class="content">
+ <section id="dashboardPage">
+  <div class="welcome"><span class="pill" style="background:#ffffff24;color:white">PERSONALISED LEARNING</span><h1 id="hello">Welcome!</h1><p id="profileLine"></p></div>
+  <div class="panel"><h2>Your learning dashboard</h2><p class="muted">Choose a feature to get started.</p><div class="cards" id="featureCards"></div></div>
+  <div class="panel"><h2>My subjects</h2><div id="dashSubjects"></div></div>
+ </section>
+ <section id="featurePage" class="hidden"></section>
+ </main></div>
+</div>
+<div class="footer">STUDYMATE AI · Learning made simpler</div>
 <script>
-"use strict";
-const STORAGE = {profile:"studymate_v2_profile",notes:"studymate_v2_notes",tasks:"studymate_v2_tasks"};
-const subjectsByLevel = {
-  "Class 6":["English","Mathematics","Science","Social Science","Second Language","Computer Studies"],
-  "Class 7":["English","Mathematics","Science","Social Science","Second Language","Computer Studies"],
-  "Class 8":["English","Mathematics","Science","Social Science","Second Language","Computer Studies"],
-  "Class 9":["English","Mathematics","Science","Social Science","Second Language","Computer Studies"],
-  "Class 10":["English","Mathematics","Science","Social Science","Second Language","Computer Studies"],
-  "Class 11":{
-    Arts:["English","MIL","Education","Political Science","Computer Science","Elective Khasi"],
-    Science:["English","Physics","Chemistry","Mathematics","Biology","Computer Science"],
-    Commerce:["English","Accountancy","Business Studies","Economics","Mathematics","Computer Science"]
-  },
-  "Class 12":{
-    Arts:["English","MIL","Education","Political Science","Computer Science","Elective Khasi"],
-    Science:["English","Physics","Chemistry","Mathematics","Biology","Computer Science"],
-    Commerce:["English","Accountancy","Business Studies","Economics","Mathematics","Computer Science"]
-  }
-};
-let profile = null;
-let quizIndex = 0, quizPoints = 0, quizAnswered = false;
-const questions = [
- {q:"Which habit can help you understand a difficult topic?",o:["Read it once only","Break it into smaller parts and practise","Avoid asking questions","Study while distracted"],a:1,e:"Breaking a topic into smaller parts makes it easier to understand."},
- {q:"What is the main purpose of taking notes?",o:["To copy every word","To collect key ideas in your own words","To fill pages","To avoid revision"],a:1,e:"Good notes capture important ideas in a form that is useful for revision."},
- {q:"Which of these is a web browser?",o:["HTML","Chrome","Python","Keyboard"],a:1,e:"Chrome is a web browser used to visit websites."},
- {q:"What does CPU stand for?",o:["Central Processing Unit","Computer Personal Utility","Central Program User","Control Power Unit"],a:0,e:"CPU stands for Central Processing Unit."},
- {q:"What is a realistic study plan?",o:["Study every subject all night","Set clear tasks with breaks","Never take breaks","Plan without checking time"],a:1,e:"A realistic plan uses manageable tasks and includes rest."}
+const features=[
+ ['tutor','🤖','AI Tutor','Ask questions and learn concepts step by step.'],
+ ['notes','📝','Smart Notes','Create clear, simple notes for your topics.'],
+ ['quiz','🎯','Practice Quiz','Check what you understand with practice questions.'],
+ ['explore','🌍','Explore & Learn','Discover topics beyond your textbook.'],
+ ['planner','🗓️','Study Planner','Organise your study tasks.'],
+ ['progress','📈','My Progress','See your completed learning activities.'],
+ ['subjects','📚','My Subjects','View and manage your subjects.'],
+ ['textbooks','📖','My Textbooks','Add the textbook you use for each subject.'],
+ ['profile','👤','Profile','View or update your learning details.']
 ];
-function showPage(id){
- document.querySelectorAll("main,.welcome").forEach(el=>el.classList.add("hidden"));
- document.getElementById(id).classList.remove("hidden");
- window.scrollTo({top:0,behavior:"instant"});
-}
-document.getElementById("classSelect").addEventListener("change",()=>{
- const show=["Class 11","Class 12"].includes(document.getElementById("classSelect").value);
- document.getElementById("streamField").classList.toggle("hidden",!show);
-});
-function finishSetup(){
- const cls=document.getElementById("classSelect").value;
- const board=document.getElementById("boardSelect").value;
- const stream=document.getElementById("streamSelect").value;
- const name=document.getElementById("studentName").value.trim();
- const err=document.getElementById("setupError");
- if(!cls||!board){err.textContent="Please choose your class and board.";return;}
- if(["Class 11","Class 12"].includes(cls)&&!stream){err.textContent="Please choose your stream.";return;}
- let subjects=Array.isArray(subjectsByLevel[cls])?subjectsByLevel[cls]:subjectsByLevel[cls][stream];
- profile={name,cls,board,stream,subjects};
- localStorage.setItem(STORAGE.profile,JSON.stringify(profile));
- renderDashboard();showPage("dashboardPage");
-}
-function renderDashboard(){
- document.getElementById("helloTitle").textContent=profile.name?"Welcome, "+profile.name+"!":"Your learning dashboard";
- document.getElementById("profileText").textContent=profile.cls+" · "+profile.board+(profile.stream?" · "+profile.stream:"");
- document.getElementById("subjectCount").textContent=profile.subjects.length;
- document.getElementById("subjectList").textContent=profile.subjects.join(" · ");
- const select=document.getElementById("noteSubject");select.innerHTML="";
- profile.subjects.forEach(s=>{const o=document.createElement("option");o.value=s;o.textContent=s;select.appendChild(o);});
- updateStats();
-}
-function openTool(id){showPage(id);if(id==="notesPage")renderNotes();if(id==="plannerPage")renderTasks();if(id==="quizPage")startQuiz();}
-function backHome(){renderDashboard();showPage("dashboardPage");}
-function getStored(key){try{return JSON.parse(localStorage.getItem(key)||"[]");}catch(e){return [];}}
-function saveNote(){
- const title=document.getElementById("noteTitle").value.trim(),body=document.getElementById("noteBody").value.trim(),subject=document.getElementById("noteSubject").value;
- const msg=document.getElementById("noteMessage");
- if(!title||!body){msg.textContent="Please enter a title and your notes.";return;}
- const notes=getStored(STORAGE.notes);notes.unshift({id:Date.now(),title,body,subject,created:new Date().toLocaleDateString()});
- localStorage.setItem(STORAGE.notes,JSON.stringify(notes));
- document.getElementById("noteTitle").value="";document.getElementById("noteBody").value="";
- msg.textContent="Note saved on this device.";renderNotes();updateStats();
-}
-function renderNotes(){
- const notes=getStored(STORAGE.notes),list=document.getElementById("notesList");list.innerHTML="";
- if(!notes.length){list.innerHTML='<p class="muted">No saved notes yet. Create your first note above.</p>';return;}
- notes.forEach(n=>{
-  const div=document.createElement("div");div.className="item";
-  const h=document.createElement("h3");h.textContent=n.title;
-  const small=document.createElement("small");small.textContent=n.subject+" · "+n.created;
-  const p=document.createElement("p");p.className="note-output";p.textContent=n.body;
-  const del=document.createElement("button");del.className="secondary";del.textContent="Delete";del.onclick=()=>{localStorage.setItem(STORAGE.notes,JSON.stringify(getStored(STORAGE.notes).filter(x=>x.id!==n.id)));renderNotes();updateStats();};
-  div.append(h,small,p,del);list.appendChild(div);
- });
-}
-function addTask(){
- const textValue=document.getElementById("taskText").value.trim(),date=document.getElementById("taskDate").value,msg=document.getElementById("taskMessage");
- if(!textValue){msg.textContent="Please enter a task first.";return;}
- const tasks=getStored(STORAGE.tasks);tasks.push({id:Date.now(),text:textValue,date,done:false});
- localStorage.setItem(STORAGE.tasks,JSON.stringify(tasks));document.getElementById("taskText").value="";msg.textContent="Task added.";renderTasks();updateStats();
-}
-function renderTasks(){
- const tasks=getStored(STORAGE.tasks),list=document.getElementById("taskList");list.innerHTML="";
- if(!tasks.length){list.innerHTML='<p class="muted">No tasks yet. Add a study task above.</p>';return;}
- tasks.forEach(t=>{
-  const div=document.createElement("div");div.className="item";
-  const label=document.createElement("label");label.style.display="flex";label.style.gap="10px";label.style.alignItems="center";
-  const cb=document.createElement("input");cb.type="checkbox";cb.checked=t.done;cb.onchange=()=>{const all=getStored(STORAGE.tasks);const item=all.find(x=>x.id===t.id);if(item)item.done=cb.checked;localStorage.setItem(STORAGE.tasks,JSON.stringify(all));renderTasks();updateStats();};
-  const span=document.createElement("span");span.textContent=t.text;if(t.done)span.className="task-done";
-  label.append(cb,span);div.appendChild(label);
-  const small=document.createElement("small");small.textContent=t.date||"No date set";div.appendChild(small);
-  const del=document.createElement("button");del.className="secondary";del.textContent="Delete";del.style.marginLeft="10px;del.onclick=()=>{localStorage.setItem(STORAGE.tasks,JSON.stringify(getStored(STORAGE.tasks).filter(x=>x.id!==t.id)));renderTasks();updateStats();};div.appendChild(del);list.appendChild(div);
- });
-}
-function updateStats(){
- document.getElementById("noteCount").textContent=getStored(STORAGE.notes).length;
- document.getElementById("doneCount").textContent=getStored(STORAGE.tasks).filter(t=>t.done).length;
-}
-function startQuiz(){quizIndex=0;quizPoints=0;quizAnswered=false;document.getElementById("quizArea").classList.remove("hidden");document.getElementById("quizResult").classList.add("hidden");renderQuestion();}
-function renderQuestion(){
- const q=questions[quizIndex];quizAnswered=false;
- document.getElementById("quizProgress").textContent="Question "+(quizIndex+1)+" of "+questions.length;
- document.getElementById("quizQuestion").textContent=q.q;
- document.getElementById("quizFeedback").textContent="";
- document.getElementById("nextQuestion").classList.add("hidden");
- const box=document.getElementById("quizOptions");box.innerHTML="";
- q.o.forEach((answer,i)=>{const b=document.createElement("button");b.className="option";b.textContent=answer;b.onclick=()=>chooseAnswer(i,b);box.appendChild(b);});
-}
-function chooseAnswer(i,button){
- if(quizAnswered)return;quizAnswered=true;const q=questions[quizIndex];
- document.querySelectorAll("#quizOptions button").forEach((b,index)=>{b.disabled=true;if(index===q.a)b.classList.add("correct");});
- if(i===q.a){quizPoints++;document.getElementById("quizFeedback").textContent="Correct! "+q.e;}
- else{button.classList.add("wrong");document.getElementById("quizFeedback").textContent="Not quite. "+q.e;}
- document.getElementById("nextQuestion").textContent=quizIndex===questions.length-1?"See result →":"Next question →";
- document.getElementById("nextQuestion").classList.remove("hidden");
-}
-function nextQuizQuestion(){
- if(quizIndex<questions.length-1){quizIndex++;renderQuestion();return;}
- document.getElementById("quizArea").classList.add("hidden");document.getElementById("quizResult").classList.remove("hidden");
- document.getElementById("quizScore").textContent="You scored "+quizPoints+" / "+questions.length;
-}
-(function init(){
- const saved=localStorage.getItem(STORAGE.profile);
- if(saved){try{profile=JSON.parse(saved);if(profile&&Array.isArray(profile.subjects)){renderDashboard();showPage("dashboardPage");return;}}catch(e){}}
- showPage("welcome");
-})();
+let profile={},done=Number(localStorage.getItem('sm_done')||0),tasks=JSON.parse(localStorage.getItem('sm_tasks')||'[]');
+function showSetup(){document.getElementById('welcome').classList.add('hidden');document.getElementById('setup').classList.remove('hidden')}
+function streamVisibility(){document.getElementById('streamField').classList.toggle('hidden',!['11','12'].includes(document.getElementById('className').value))}
+function saveProfile(){let c=document.getElementById('className').value,b=document.getElementById('board').value;if(!c||!b){alert('Please choose your class and education board.');return}
+profile={name:document.getElementById('studentName').value.trim(),class:c,board:b,school:document.getElementById('school').value.trim(),stream:document.getElementById('stream').value,language:document.getElementById('language').value,subjects:document.getElementById('subjects').value.split(',').map(x=>x.trim()).filter(Boolean)};
+localStorage.setItem('sm_profile',JSON.stringify(profile));renderApp()}
+function renderApp(){document.getElementById('welcome').classList.add('hidden');document.getElementById('setup').classList.add('hidden');document.getElementById('app').classList.remove('hidden');
+document.getElementById('hello').textContent='Welcome'+(profile.name?', '+profile.name:'')+'!';document.getElementById('profileLine').textContent='Class '+profile.class+' · '+profile.board+(profile.stream?' · '+profile.stream:'')+' · '+profile.language;
+document.getElementById('nav').innerHTML=features.map(f=>`<button class="navbtn" onclick="openFeature('${f[0]}',this)">${f[1]} ${f[2]}</button>`).join('');
+document.getElementById('featureCards').innerHTML=features.map(f=>`<button class="feature" onclick="openFeature('${f[0]}')"><span class="emoji">${f[1]}</span><b>${f[2]}</b><small>${f[3]}</small></button>`).join('');
+renderSubjects();openFeature('dashboard')}
+function renderSubjects(){let list=profile.subjects.length?profile.subjects:['No subjects added yet. Edit your profile to add them.'];document.getElementById('dashSubjects').innerHTML=list.map(s=>`<div class="subject">📘 ${esc(s)}</div>`).join('')}
+function openFeature(id,el){document.getElementById('dashboardPage').classList.toggle('hidden',id!=='dashboard');document.getElementById('featurePage').classList.toggle('hidden',id==='dashboard');document.querySelectorAll('.navbtn').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');let f=features.find(x=>x[0]===id);if(!f)return;let p=document.getElementById('featurePage');p.innerHTML=`<div class="panel"><button class="secondary" onclick="openFeature('dashboard')">← Dashboard</button><h2>${f[1]} ${f[2]}</h2>${featureContent(id)}</div>`}
+function featureContent(id){
+if(id==='tutor')return `<p class="muted">Ask a question. This first version gives you a study workspace; a secure AI service will be connected in a later development stage.</p><div class="field"><label>Your question</label><textarea id="tutorQ" placeholder="Example: Explain federalism in simple words"></textarea></div><button onclick="studyPrompt('tutorQ','tutorResult')">Prepare question</button><div id="tutorResult"></div>`;
+if(id==='notes')return `<p class="muted">Write a topic and make your own simple notes. Textbook-specific AI notes will be added after verified book content is connected.</p><div class="field"><label>Subject</label><input id="noteSub" placeholder="Subject name"></div><div class="field"><label>Topic / chapter</label><input id="noteTopic" placeholder="Topic name"></div><div class="field"><label>Notes</label><textarea id="noteText" placeholder="Write or paste your notes here"></textarea></div><button onclick="saveNotes()">Save notes</button><div id="noteResult"></div>`;
+if(id==='quiz')return `<p class="muted">Try this short sample quiz. More board- and textbook-based question sets will be added after the source books are verified.</p><h3>Sample question</h3><p>Which part of a book usually lists its chapters?</p><div id="quizOptions">${['Index','Table of contents','Glossary','Preface'].map((a,i)=>`<button class="answer" onclick="checkAnswer(${i})">${a}</button>`).join('')}</div><div id="quizResult"></div>`;
+if(id==='explore')return `<p>Choose a topic to explore through your own research and learning.</p><div class="field"><label>Topic</label><input id="exploreTopic" placeholder="e.g. Space, history, environment"></div><button onclick="studyPrompt('exploreTopic','exploreResult')">Save topic to explore</button><div id="exploreResult"></div>`;
+if(id==='planner')return `<h3>My study tasks</h3><div class="field"><label>New task</label><input id="taskInput" placeholder="e.g. Revise Chapter 6"></div><button onclick="addTask()">Add task</button><div id="taskList">${taskHTML()}</div>`;
+if(id==='progress')return `<h3>Your activity</h3><p>You have completed <b>${done}</b> learning activities in this browser.</p><div class="progress"><span style="width:${Math.min(done*10,100)}%"></span></div><p class="muted">Your progress is saved on this device.</p>`;
+if(id==='subjects')return `<p class="muted">Subjects currently in your profile:</p>${(profile.subjects.length?profile.subjects:['No subjects added']).map(s=>`<div class="subject">📘 ${esc(s)}</div>`).join('')}<button class="secondary" onclick="editProfile()">Edit subjects</button>`;
+if(id==='textbooks')return `<p class="muted">Add the textbook details you use. We will match it to your board and syllabus only after checking the exact title and edition.</p><div class="field"><label>Subject</label><input id="bookSubject" placeholder="e.g. Political Science"></div><div class="field"><label>Book title</label><input id="bookTitle" placeholder="Exact title printed on your book"></div><div class="field"><label>Author / publisher / edition (if known)</label><input id="bookEdition" placeholder="Author, publisher or edition"></div><div class="field"><label>Upload textbook PDF (optional)</label><input id="bookFile" type="file" accept="application/pdf"></div><button onclick="saveBook()">Save textbook details</button><div id="bookResult"></div><div class="notice">This prototype stores the book details and filename only. It does not yet read PDF pages or generate AI answers from the book. That requires a secure document-processing and AI connection.</div>`;
+if(id==='profile')return `<p><b>Name:</b> ${esc(profile.name||'Not provided')}</p><p><b>Class:</b> ${profile.class}</p><p><b>Board:</b> ${profile.board}</p><p><b>Institution:</b> ${esc(profile.school||'Not provided')}</p><p><b>Stream:</b> ${esc(profile.stream||'Not applicable')}</p><p><b>Language:</b> ${profile.language}</p><button onclick="editProfile()">Edit profile</button>`;
+return ''}
+function studyPrompt(input,out){let v=document.getElementById(input).value.trim();if(!v){alert('Please enter a topic first.');return}document.getElementById(out).innerHTML=`<div class="notice">Saved for your learning workspace: <b>${esc(v)}</b>. Full AI explanations will be enabled when the secure AI connection is built.</div>`;markDone()}
+function saveNotes(){let t=document.getElementById('noteText').value.trim();if(!t){alert('Write some notes first.');return}let arr=JSON.parse(localStorage.getItem('sm_notes')||'[]');arr.push({subject:document.getElementById('noteSub').value,topic:document.getElementById('noteTopic').value,text:t});localStorage.setItem('sm_notes',JSON.stringify(arr));document.getElementById('noteResult').innerHTML='<p class="pill">Notes saved on this device.</p>';markDone()}
+function checkAnswer(i){let r=document.getElementById('quizResult');if(i===1){r.innerHTML='<p style="color:green"><b>Correct!</b> The table of contents lists the chapters.</p>';markDone()}else r.innerHTML='<p style="color:#b45309">Not quite. Try again: which page lists the chapters?</p>'}
+function addTask(){let v=document.getElementById('taskInput').value.trim();if(!v)return;tasks.push({text:v,done:false});localStorage.setItem('sm_tasks',JSON.stringify(tasks));document.getElementById('taskList').innerHTML=taskHTML();document.getElementById('taskInput').value=''}
+function taskHTML(){return tasks.length?tasks.map((t,i)=>`<div class="subject"><label><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${i},this.checked)"> ${esc(t.text)}</label></div>`).join(''):'<p class="muted">No tasks yet.</p>'}
+function toggleTask(i,v){tasks[i].done=v;localStorage.setItem('sm_tasks',JSON.stringify(tasks));if(v)markDone();document.getElementById('taskList').innerHTML=taskHTML()}
+function saveBook(){let s=document.getElementById('bookSubject').value.trim(),t=document.getElementById('bookTitle').value.trim(),e=document.getElementById('bookEdition').value.trim(),file=document.getElementById('bookFile').files[0];if(!s||!t){alert('Please enter the subject and book title.');return}let books=JSON.parse(localStorage.getItem('sm_books')||'[]');books.push({subject:s,title:t,edition:e,file:file?file.name:''});localStorage.setItem('sm_books',JSON.stringify(books));document.getElementById('bookResult').innerHTML=`<p class="pill">Book details saved: ${esc(t)} ${file?' · PDF selected: '+esc(file.name):''}</p>`;markDone()}
+function markDone(){done++;localStorage.setItem('sm_done',done)}
+function editProfile(){document.getElementById('app').classList.add('hidden');document.getElementById('setup').classList.remove('hidden');document.getElementById('studentName').value=profile.name||'';document.getElementById('className').value=profile.class;document.getElementById('board').value=profile.board;document.getElementById('school').value=profile.school||'';document.getElementById('stream').value=profile.stream||'';document.getElementById('language').value=profile.language;document.getElementById('subjects').value=(profile.subjects||[]).join(', ');streamVisibility()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+try{let saved=localStorage.getItem('sm_profile');if(saved){profile=JSON.parse(saved);renderApp()}}catch(e){}
 </script>
 </body>
 </html>
